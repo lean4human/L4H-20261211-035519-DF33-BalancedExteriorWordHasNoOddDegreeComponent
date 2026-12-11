@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "In the exterior algebra over $\\mathbb R$ on generators $e_1,\\dots,e_k$, for every permutation $\\tau$ of $\\{1,\\dots,k\\}$ the element $W_\\tau=(1+e_1)\\cdots(1+e_k)(1-e_{\\tau(1)})\\cdots(1-e_{\\tau(k)})$ has zero component in every odd degree.",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Lemma (balanced): in the real exterior algebra on generators e_1,…,e_k\n-- (e_i = ι(standard basis vector i) in ⋀(ℝ^k)),\n-- W_τ = (1+e_1)⋯(1+e_k)(1-e_{τ(1)})⋯(1-e_{τ(k)}) has no odd-degree component.\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (τ : Equiv.Perm (Fin k)),\n    let e : Fin k → ExteriorAlgebra ℝ (Fin k → ℝ) :=\n      fun i => ExteriorAlgebra.ι ℝ (Pi.single i (1 : ℝ))\n    let W : ExteriorAlgebra ℝ (Fin k → ℝ) :=\n      (List.ofFn (fun i => 1 + e i)).prod * (List.ofFn (fun j => 1 - e (τ j))).prod\n    ∀ n : ℕ, Odd n →\n      ((DirectSum.decompose (fun i : ℕ => ⋀[ℝ]^i (Fin k → ℝ)) W) n :\n        ExteriorAlgebra ℝ (Fin k → ℝ)) = 0\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-e7802b01f4504cf3c9e0981420872720405c1a13",
+  "reading": {
+    "en": {
+      "contribution": "Using the exchange identity for two exterior generators (the product of one plus the first generator and one plus the second generator equals the product of three factors taken in this order: one plus twice the product of the two generators, then one plus the second generator, then one plus the first generator), the word can be rearranged step by step into a form in which the odd-degree parts visibly cancel, so the balanced word is even.",
+      "credit": "Proved by Haobo Ma and Wenlin Zhang; prior forms are in Diehl–Reizenstein (2018, Section 3.3, Lemma 22) and de Bruijn (1955, Section 4), as the note states.",
+      "motivation": "This kills the complementary-subset term that survives for odd family size in the rotor-loop formula, and the top coefficient for three factors in the power law.",
+      "statement": "In the exterior algebra over $\\mathbb R$ on generators $e_1,\\dots,e_k$, for every permutation $\\tau$ of $\\{1,\\dots,k\\}$ the element $W_\\tau=(1+e_1)\\cdots(1+e_k)(1-e_{\\tau(1)})\\cdots(1-e_{\\tau(k)})$ has zero component in every odd degree.",
+      "title": "Balanced exterior word has no odd-degree component"
+    },
+    "zh": {
+      "contribution": "利用两个外代数生成元的交换恒等式(一与第一个生成元之和乘以一与第二个生成元之和,等于依次相乘的三个因子之积:一与两生成元之积的二倍之和、一与第二个生成元之和、一与第一个生成元之和),可逐步重排该字,使奇次部分显然相消,故该平衡字为偶元素。",
+      "credit": "由 Haobo Ma 与 Wenlin Zhang 证明;先前形式见 Diehl–Reizenstein(2018,第 3.3 节,引理 22)与 de Bruijn(1955,第 4 节),如该文所述。",
+      "motivation": "它消去转子环公式中族的大小为奇数时残留的互补子集项,以及幂律中三因子情形的最高次系数。",
+      "statement": "在 $\\mathbb R$ 上以 $e_1,\\dots,e_k$ 为生成元的外代数中,对 $\\{1,\\dots,k\\}$ 的任意置换 $\\tau$,元素 $W_\\tau=(1+e_1)\\cdots(1+e_k)(1-e_{\\tau(1)})\\cdots(1-e_{\\tau(k)})$ 在每个奇次的分量均为零。",
+      "title": "平衡外代数字无奇次分量"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-035519-DF33-BalancedExteriorWordHasNoOddDegreeComponent",
+  "review_scope": {
+    "boundary_cases": "$k=0$ gives $W=1$ (trivially true, harmlessly included). Coefficients in $\\mathbb R$, the note's ambient field.",
+    "correspondence": {
+      "conclusion": "The degree-$n$ component of $W_\\tau=(1+e_1)\\cdots(1+e_k)(1-e_{\\tau(1)})\\cdots(1-e_{\\tau(k)})$ vanishes for every odd $n$.",
+      "correspondence": "The statement works in `ExteriorAlgebra ℝ (Fin k → ℝ)` with e_i = ι(Pi.single i 1), the exterior algebra on k generators. It forms W = ∏(1+e_i)·∏_j(1-e_{τ j}) and asserts that for every odd n the degree-n component under Mathlib's grading by ⋀^n vanishes. That is exactly 'W_τ has no odd-degree component'. Allowing k=0 is harmless, since the lemma has no lower bound on k. For odd k the top coefficient is a genuine signed cancellation, so the statement is not trivial.",
+      "definitions": "Exterior algebra on generators $e_1,\\dots,e_k$, i.e. $\\bigwedge(\\mathbb R^k)$ with $e_i$ the standard basis vectors, graded by degree.",
+      "hypotheses": "None beyond $\\tau$ being a permutation.",
+      "reviewer": "site-review-EWenjAawJGJFoNa2abib3yOhzEVJcNHLbsiZy9W6b1s",
+      "scope": "Original curated target direct-428730b231d553130d5c9dd6 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "In the exterior algebra over $\\mathbb R$ on generators $e_1,\\dots,e_k$, for every permutation $\\tau$ of $\\{1,\\dots,k\\}$ the element $W_\\tau=(1+e_1)\\cdots(1+e_k)(1-e_{\\tau(1)})\\cdots(1-e_{\\tau(k)})$ has zero component in every odd degree."
+    },
+    "dependencies": "Identity $(1+x)(1+y)=(1+2xy)(1+y)(1+x)$ for exterior generators; prior forms Diehl–Reizenstein Lemma 22 and de Bruijn (1955).",
+    "domains": "$k\\in\\mathbb N$; $\\tau$ a permutation of $\\{1,\\dots,k\\}$; $n\\in\\mathbb N$.",
+    "nonvacuity": "For odd $k$ the top coefficient is a nontrivial signed sum over complementary subsets (the sum in (correction)); individual terms are $\\pm1$, so the vanishing is a genuine cancellation.",
+    "preparer": "site-publication-e7802b01f4504cf3c9e0981420872720405c1a13",
+    "reviewer": "site-review-EWenjAawJGJFoNa2abib3yOhzEVJcNHLbsiZy9W6b1s",
+    "source_sha256": "9e08037904493a0e8239729a8406f0f0dcbdce82e9d39244c8807b76acbb2069",
+    "target_digest": "3582599f58f1f87899b7bfc0621ae58fc6c9650cedcd3683d7226c24d0bb705f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "Manuscript lines 112–117",
+    "path": "README.md",
+    "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; prior forms are in Diehl–Reizenstein (2018, Section 3.3, Lemma 22) and de Bruijn (1955, Section 4), as the note states.",
+    "revision": "e7802b01f4504cf3c9e0981420872720405c1a13",
+    "sha256": "9e08037904493a0e8239729a8406f0f0dcbdce82e9d39244c8807b76acbb2069"
+  },
+  "source_digest": "9e08037904493a0e8239729a8406f0f0dcbdce82e9d39244c8807b76acbb2069",
+  "sources": {
+    "README.md": {
+      "sha256": "9e08037904493a0e8239729a8406f0f0dcbdce82e9d39244c8807b76acbb2069"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Lemma (balanced): in the real exterior algebra on generators e_1,…,e_k\n-- (e_i = ι(standard basis vector i) in ⋀(ℝ^k)),\n-- W_τ = (1+e_1)⋯(1+e_k)(1-e_{τ(1)})⋯(1-e_{τ(k)}) has no odd-degree component.\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (τ : Equiv.Perm (Fin k)),\n    let e : Fin k → ExteriorAlgebra ℝ (Fin k → ℝ) :=\n      fun i => ExteriorAlgebra.ι ℝ (Pi.single i (1 : ℝ))\n    let W : ExteriorAlgebra ℝ (Fin k → ℝ) :=\n      (List.ofFn (fun i => 1 + e i)).prod * (List.ofFn (fun j => 1 - e (τ j))).prod\n    ∀ n : ℕ, Odd n →\n      ((DirectSum.decompose (fun i : ℕ => ⋀[ℝ]^i (Fin k → ℝ)) W) n :\n        ExteriorAlgebra ℝ (Fin k → ℝ)) = 0\n",
+    "state": "preparing",
+    "target_digest": "3582599f58f1f87899b7bfc0621ae58fc6c9650cedcd3683d7226c24d0bb705f"
+  },
+  "target_id": "proposition"
+}
