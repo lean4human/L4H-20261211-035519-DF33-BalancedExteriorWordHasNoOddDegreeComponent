@@ -1,3 +1,19 @@
+# Balanced exterior word has no odd-degree component
+
+## Original statement
+
+In the exterior algebra over $\mathbb R$ on generators $e_1,\dots,e_k$, for every permutation $\tau$ of $\{1,\dots,k\}$ the element $W_\tau=(1+e_1)\cdots(1+e_k)(1-e_{\tau(1)})\cdots(1-e_{\tau(k)})$ has zero component in every odd degree.
+
+## Source or original work
+
+The cited manuscript, version 5.
+
+## Definitions and assumptions
+
+None beyond $\tau$ being a permutation.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
