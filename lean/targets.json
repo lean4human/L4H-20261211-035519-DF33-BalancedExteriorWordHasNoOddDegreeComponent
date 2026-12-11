@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-035519-DF33-BalancedExteriorWordHasNoOddDegreeComponent",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "In the exterior algebra over $\\mathbb R$ on generators $e_1,\\dots,e_k$, for every permutation $\\tau$ of $\\{1,\\dots,k\\}$ the element $W_\\tau=(1+e_1)\\cdots(1+e_k)(1-e_{\\tau(1)})\\cdots(1-e_{\\tau(k)})$ has zero component in every odd degree.",
+          "title": "Balanced exterior word has no odd-degree component",
+          "value": "This kills the complementary-subset term that survives for odd family size in the rotor-loop formula, and the top coefficient for three factors in the power law.\n\nUsing the exchange identity for two exterior generators (the product of one plus the first generator and one plus the second generator equals the product of three factors taken in this order: one plus twice the product of the two generators, then one plus the second generator, then one plus the first generator), the word can be rearranged step by step into a form in which the odd-degree parts visibly cancel, so the balanced word is even."
+        },
+        "zh": {
+          "statement": "在 $\\mathbb R$ 上以 $e_1,\\dots,e_k$ 为生成元的外代数中,对 $\\{1,\\dots,k\\}$ 的任意置换 $\\tau$,元素 $W_\\tau=(1+e_1)\\cdots(1+e_k)(1-e_{\\tau(1)})\\cdots(1-e_{\\tau(k)})$ 在每个奇次的分量均为零。",
+          "title": "平衡外代数字无奇次分量",
+          "value": "它消去转子环公式中族的大小为奇数时残留的互补子集项,以及幂律中三因子情形的最高次系数。\n\n利用两个外代数生成元的交换恒等式(一与第一个生成元之和乘以一与第二个生成元之和,等于依次相乘的三个因子之积:一与两生成元之积的二倍之和、一与第二个生成元之和、一与第一个生成元之和),可逐步重排该字,使奇次部分显然相消,故该平衡字为偶元素。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "Manuscript lines 112–117",
+        "path": "README.md",
+        "prior_credit": "Proved by Haobo Ma and Wenlin Zhang; prior forms are in Diehl–Reizenstein (2018, Section 3.3, Lemma 22) and de Bruijn (1955, Section 4), as the note states.",
+        "revision": "e7802b01f4504cf3c9e0981420872720405c1a13",
+        "sha256": "9e08037904493a0e8239729a8406f0f0dcbdce82e9d39244c8807b76acbb2069"
+      },
+      "state": "preparing",
+      "target_digest": "3582599f58f1f87899b7bfc0621ae58fc6c9650cedcd3683d7226c24d0bb705f"
+    }
+  }
 }
